@@ -32,6 +32,10 @@ updates:
       # (rovnaké rozhodnutie v gatewise; ~/data/www/docs/infra/dependabot.md).
       - dependency-name: "typescript"
         versions: [">=6.1.0"]
+      # @types/node drží SPODOK `engines` (>=22), nie najnovší runtime: typy z 26 by
+      # pustili API, ktoré na Node 22 chýba. Posuň spolu so zvýšením `engines`.
+      - dependency-name: "@types/node"
+        versions: [">=23"]
     groups:
       npm:
         patterns:
