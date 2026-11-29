@@ -26,6 +26,12 @@ updates:
     cooldown:
       default-days: 7
       semver-major-days: 30
+    ignore:
+      # TypeScript drží typescript-eslint (peer `<6.1.0`): TS 7 v skupine = npm ERESOLVE
+      # a celé PR je červené. 6.0.x prejde. Zruš, keď typescript-eslint ohlási podporu
+      # (rovnaké rozhodnutie v gatewise; ~/data/www/docs/infra/dependabot.md).
+      - dependency-name: "typescript"
+        versions: [">=6.1.0"]
     groups:
       npm:
         patterns:
